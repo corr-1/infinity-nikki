@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="一个梦幻粉色的无限暖暖主题小站：暖暖生日提醒、大喵换装、小账本、星图册共创与留言板" />
+  <meta name="theme-color" content="#ff8ab8" />
+  <title>梦幻暖暖 · 无限暖暖主题小站</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%23ffd3e3'/><text x='50' y='68' font-size='46' text-anchor='middle' fill='%23e54e8f'>暖</text></svg>" />
+  <link rel="stylesheet" href="css/style.css?v=20260803d" />
+</head>
+<body>
+  <div class="bg-decor" aria-hidden="true">
+    <div class="custom-bg-layer" id="customBgLayer"></div>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <div class="sparkle-field" id="sparkles"></div>
+  </div>
+
+  <div class="site">
+    <header class="site-header">
+      <div class="logo">
+        <span class="logo-icon">🎀</span>
+        <div class="logo-text">
+          <h1>梦幻暖暖</h1>
+          <p>无限暖暖主题小站 · Dreamy Nikki</p>
+        </div>
+      </div>
+      <nav class="main-nav" aria-label="主导航">
+        <button class="nav-btn active" data-page="home">🏠 首页</button>
+        <button class="nav-btn" data-page="birthday">🎂 生日</button>
+        <button class="nav-btn" data-page="momo">🐱 大喵换装</button>
+        <button class="nav-btn" data-page="ledger">📒 小账本</button>
+        <button class="nav-btn" data-page="album">🖼️ 星图册</button>
+        <button class="nav-btn" data-page="messages">💬 留言板</button>
+      </nav>
+    </header>
+
+    <main>
+      <!-- ===================== 首页 ===================== -->
+      <section class="page active" id="page-home">
+        <div class="hero card">
+          <div class="hero-text">
+            <div class="hero-greet" id="homeGreet">你好呀，暖暖旅人 🌸</div>
+            <h2>欢迎来到 <span class="grad-text">梦幻暖暖小站</span></h2>
+            <p>这里收藏着关于《无限暖暖》的粉色心事：生日提醒、大喵衣橱、小账本、星图册和暖暖留言板。</p>
+            <div class="hero-btns">
+              <button class="btn primary" data-jump="momo">🐱 去给大喵换装</button>
+              <button class="btn ghost" data-jump="album">🖼️ 上传美图</button>
+            </div>
+            <div class="hero-chip" id="homeBirthdayText">正在计算暖暖生日…</div>
+          </div>
+          <div class="hero-momo">
+            <img id="homeMomo" src="images/momo-1.png" alt="大喵造型抠图" title="这是大喵" />
+          </div>
+        </div>
+
+        <div class="grid features">
+          <button class="feature card" data-jump="birthday">
+            <span class="feature-emoji">🎂</span>
+            <span class="feature-name">生日提醒</span>
+            <span class="feature-desc">暖暖生日倒计时，别错过好日子</span>
+          </button>
+          <button class="feature card" data-jump="momo">
+            <span class="feature-emoji">🐱</span>
+            <span class="feature-name">大喵换装</span>
+            <span class="feature-desc">给大喵设计专属梦幻造型</span>
+          </button>
+          <button class="feature card" data-jump="ledger">
+            <span class="feature-emoji">📒</span>
+            <span class="feature-name">暖暖小账本</span>
+            <span class="feature-desc">记录每一笔可爱开销与收入</span>
+          </button>
+          <button class="feature card" data-jump="album">
+            <span class="feature-emoji">🖼️</span>
+            <span class="feature-name">星图册</span>
+            <span class="feature-desc">上传美图，和伙伴一起共创</span>
+          </button>
+          <button class="feature card" data-jump="messages">
+            <span class="feature-emoji">💬</span>
+            <span class="feature-name">暖暖留言板</span>
+            <span class="feature-desc">留下想对暖暖说的话</span>
+          </button>
+        </div>
+
+        <div class="card theme-lab" id="themeLab">
+          <h3 class="section-title">✨ 梦幻主题 · 背景工坊</h3>
+          <p class="hint">围绕星空、大海与花园的梦幻背景，点击即可切换，星光会跟着一起变。</p>
+          <div class="bg-groups" id="bgThemes"></div>
+          <div class="theme-tools">
+            <button class="btn ghost" id="bgUploadBtn">🖼️ 上传自己的背景图</button>
+            <input type="file" id="bgUploadInput" accept="image/*" hidden />
+            <button class="btn ghost" id="bgResetBtn">↺ 恢复默认背景</button>
+          </div>
+        </div>
+
+        <div class="preview-grid">
+          <div class="card preview">
+            <h3 class="preview-title">📒 最近记账</h3>
+            <ul class="preview-list" id="homeLedgerPreview"><li class="empty">还没有记录～</li></ul>
+          </div>
+          <div class="card preview">
+            <h3 class="preview-title">🖼️ 最新美图</h3>
+            <div class="preview-album" id="homeAlbumPreview"><p class="empty">还没有美图～</p></div>
+          </div>
+          <div class="card preview">
+            <h3 class="preview-title">💬 最新留言</h3>
+            <ul class="preview-list" id="homeMsgPreview"><li class="empty">还没有留言～</li></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== 生日 ===================== -->
+      <section class="page" id="page-birthday">
+        <div class="birthday-hero card">
+          <div class="cake">🎂</div>
+          <h2 id="birthdayTitle">暖暖的生日</h2>
+          <p class="birthday-date" id="birthdayDateText">生日：12月6日</p>
+          <div class="countdown" id="birthdayCountdown"><span class="count-num">--</span><span class="count-unit">天</span></div>
+          <p class="birthday-note" id="birthdayNote">愿所有美好都如期而至</p>
+          <button class="btn primary" id="birthdayPartyBtn">🎉 放一次烟花</button>
+        </div>
+        <div class="card">
+          <h3 class="section-title">⚙️ 生日设置</h3>
+          <p class="hint">《无限暖暖》中暖暖的生日是 12 月 6 日，如果想自定义提醒日期也可以在这里改。</p>
+          <div class="form-row">
+            <label>月
+              <select id="birthdayMonth" aria-label="生日月份"></select>
+            </label>
+            <label>日
+              <select id="birthdayDay" aria-label="生日日期"></select>
+            </label>
+            <button class="btn primary" id="birthdaySave">💾 保存</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== 大喵换装 ===================== -->
+      <section class="page" id="page-momo">
+        <div class="momo-layout">
+          <div class="card momo-stage-card">
+            <h3 class="section-title">🐱 大喵造型间</h3>
+            <p class="hint">以下为《大喵.pdf》原图抠出的透明背景大喵（第 3-5 张是带光晕的整幅插画，暂不展示）。</p>
+            <div class="momo-stage" id="momoStage" title="大喵">
+              <img id="momoRealImg" src="images/momo-1.png" alt="大喵造型抠图" />
+            </div>
+            <div class="momo-name" id="momoOutfitName">经典橘喵</div>
+            <div class="momo-btns">
+              <button class="btn primary" id="momoRandom">🎲 随机造型</button>
+              <button class="btn ghost" id="momoReset">↺ 恢复第一张</button>
+              <button class="btn ghost" id="momoFav">💗 收藏这套</button>
+            </div>
+            <p class="hint">点图片可查看原图大图。</p>
+          </div>
+          <div class="card">
+            <h3 class="section-title">🖼️ 参考造型（PDF 原图）</h3>
+            <p class="hint">点击缩略图切换展示，图片为 PDF 原图抠出的透明背景版本。</p>
+            <div class="look-thumbs" id="lookThumbs"></div>
+            <div class="theme-tools momo-upload">
+              <button class="btn ghost" id="momoUploadBtn">📤 上传自己的大喵图</button>
+              <input type="file" id="momoUploadInput" accept="image/*" hidden />
+              <p class="hint">上传的图片只保存在当前浏览器，最多保留 4 张。</p>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <h3 class="section-title">👗 我的收藏</h3>
+          <div class="outfit-grid" id="outfitGallery"><p class="empty">还没收藏造型，点「💗 收藏这套」把喜欢的原图收进来～</p></div>
+        </div>
+      </section>
+
+      <!-- ===================== 小账本 ===================== -->
+      <section class="page" id="page-ledger">
+        <div class="summary-grid">
+          <div class="card stat income">
+            <div class="stat-label">本月收入</div>
+            <div class="stat-num" id="ledgerIncome">¥0.00</div>
+          </div>
+          <div class="card stat expense">
+            <div class="stat-label">本月支出</div>
+            <div class="stat-num" id="ledgerExpense">¥0.00</div>
+          </div>
+          <div class="card stat balance">
+            <div class="stat-label">本月结余</div>
+            <div class="stat-num" id="ledgerBalance">¥0.00</div>
+          </div>
+        </div>
+        <div class="ledger-grid">
+          <div class="card">
+            <h3 class="section-title">✏️ 记一笔</h3>
+            <div class="type-toggle">
+              <button class="type-btn active" data-type="out">💸 支出</button>
+              <button class="type-btn" data-type="in">💝 收入</button>
+            </div>
+            <div class="form-grid">
+              <label>分类
+                <select id="ledgerCategory"></select>
+              </label>
+              <label>金额
+                <input id="ledgerAmount" type="number" min="0" step="0.01" placeholder="0.00" />
+              </label>
+              <label>日期
+                <input id="ledgerDate" type="date" />
+              </label>
+              <label>备注
+                <input id="ledgerNote" maxlength="40" placeholder="买了什么呀？" />
+              </label>
+            </div>
+            <button class="btn primary" id="ledgerAdd">💾 记下这笔</button>
+          </div>
+          <div class="card">
+            <h3 class="section-title">📊 支出分布（当月）</h3>
+            <div id="ledgerChart" class="chart"><p class="empty">这个月还没有支出记录～</p></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="list-head">
+            <h3 class="section-title">🗒️ 明细</h3>
+            <div class="filter-row">
+              <input type="month" id="ledgerMonth" aria-label="选择月份" />
+              <select id="ledgerFilterType" aria-label="收支类型">
+                <option value="">全部</option>
+                <option value="in">收入</option>
+                <option value="out">支出</option>
+              </select>
+            </div>
+          </div>
+          <div id="ledgerList" class="ledger-list"></div>
+        </div>
+        <div class="card tools">
+          <button class="btn ghost" id="ledgerExport">📤 导出备份</button>
+          <button class="btn ghost" id="ledgerImportBtn">📥 导入备份</button>
+          <input type="file" id="ledgerImport" accept=".json,application/json" hidden />
+          <button class="btn danger" id="ledgerClear">🗑️ 清空账本</button>
+        </div>
+      </section>
+
+      <!-- ===================== 星图册 ===================== -->
+      <section class="page" id="page-album">
+        <div class="card banner" id="albumMode">正在连接…</div>
+        <div class="card">
+          <h3 class="section-title">🖼️ 上传美图（共创）</h3>
+          <div class="dropzone" id="albumDrop" tabindex="0">
+            <div class="dz-icon">📸</div>
+            <p>点击或拖拽图片到这里</p>
+            <p class="hint">支持多张图片，会自动压缩让图册更轻盈</p>
+            <input type="file" id="albumFiles" accept="image/*" multiple hidden />
+          </div>
+          <div class="form-row">
+            <label>标题
+              <input id="albumTitle" maxlength="30" placeholder="这张照片的名字" />
+            </label>
+            <label>上传者
+              <input id="albumUploader" maxlength="20" placeholder="你的昵称" />
+            </label>
+          </div>
+        </div>
+        <div class="card">
+          <h3 class="section-title">✨ 星图册</h3>
+          <div class="album-grid" id="albumGrid"><p class="empty">还没有图片，来传第一张吧～</p></div>
+        </div>
+      </section>
+
+      <!-- ===================== 留言板 ===================== -->
+      <section class="page" id="page-messages">
+        <div class="card">
+          <h3 class="section-title">💬 暖暖留言板</h3>
+          <div class="msg-form">
+            <div class="form-row">
+              <label>昵称
+                <input id="msgNick" maxlength="16" placeholder="暖暖旅人" />
+              </label>
+              <label>心情
+                <select id="msgMood"></select>
+              </label>
+            </div>
+            <textarea id="msgText" maxlength="300" rows="3" placeholder="想对暖暖、大喵或大家说什么呢？"></textarea>
+            <div class="msg-count"><span id="msgCount">0</span>/300</div>
+            <button class="btn primary" id="msgSend">💌 发送留言</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="msg-list" id="msgList"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-foot">💗 梦幻暖暖小站 · 用爱搭建 · <span id="footYear"></span></footer>
+  </div>
+
+  <!-- 图片大图预览 -->
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lb-close" id="lbClose" aria-label="关闭">✕</button>
+    <button class="lb-arrow prev" id="lbPrev" aria-label="上一张">‹</button>
+    <figure class="lb-figure">
+      <img id="lbImg" src="" alt="预览大图" />
+      <figcaption>
+        <span id="lbTitle"></span>
+        <span id="lbMeta"></span>
+        <a class="btn ghost lb-download" id="lbDownload" download>⬇️ 下载</a>
+      </figcaption>
+    </figure>
+    <button class="lb-arrow next" id="lbNext" aria-label="下一张">›</button>
+  </div>
+
+  <!-- 确认弹窗 -->
+  <div class="modal-mask" id="confirmMask" hidden>
+    <div class="modal">
+      <div class="modal-emoji">🎀</div>
+      <h3 id="confirmTitle">确定吗？</h3>
+      <p id="confirmText">这个操作无法撤销哦。</p>
+      <div class="modal-btns">
+        <button class="btn ghost" id="confirmCancel">再想想</button>
+        <button class="btn danger" id="confirmOk">确定</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toastWrap"></div>
+  <div id="confettiLayer" aria-hidden="true"></div>
+
+  <script src="js/storage.js?v=20260803d"></script>
+  <script src="js/api.js?v=20260803d"></script>
+  <script src="js/backgrounds.js?v=20260803d"></script>
+  <script src="js/momo.js?v=20260803d"></script>
+  <script src="js/ledger.js?v=20260803d"></script>
+  <script src="js/album.js?v=20260803d"></script>
+  <script src="js/messages.js?v=20260803d"></script>
+  <script src="js/app.js?v=20260803d"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "nikki-dream-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "梦幻暖暖 · 无限暖暖主题小站（生日提醒 / 大喵换装 / 小账本 / 星图册共创 / 留言板）",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
